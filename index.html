@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>samXlabs · Tools by Shyam</title>
+<meta name="description" content="Explore Shyam’s tools for studying and touch typing. Try a short drill or build a study checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#080b11;--panel:#10151f;--ink:#f4f7ff;--dim:#a2aec2;--line:#ffffff21;--blue:#68abff;--dots:#92baff17}
+.light{color-scheme:light;--bg:#f6f9ff;--panel:white;--ink:#101828;--dim:#495971;--line:#12244526;--blue:#135fde;--dots:#4365a521}
+body{margin:auto;width:min(1110px,90%);background:radial-gradient(var(--dots) .85px,transparent 1px) center/19px 19px,var(--bg);color:var(--ink);font:16px 'Space Grotesk',Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+header,nav,.row,footer,.actions,.brand,section{display:flex;align-items:center;gap:14px}
+header,footer,section,.row{justify-content:space-between}
+header{height:84px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1px;gap:10px}
+svg{width:21px;height:21px;vertical-align:middle}
+.brand svg{width:37px;height:37px}
+nav{gap:28px;font-size:14px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 19px;font-weight:600;font-size:14px;transition:.2s}
+#theme{padding:10px;border-radius:50%}
+.primary{background:#3279ef;color:white;box-shadow:inset 0 1px #ffffff55,0 5px 26px #226aff30}
+a:hover,button:hover{color:var(--blue);border-color:var(--blue)}
+.primary:hover{background:#2165d8;color:white}
+b{color:var(--blue)}
+.hero{position:relative;isolation:isolate;padding:76px 0 86px}
+canvas{width:59%;height:100%;position:absolute;right:-4%;top:0;z-index:-1;background:radial-gradient(ellipse,#227bff22,transparent 68%);touch-action:pan-y}
+small,.tag{font:12px monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+small:before{content:'';display:inline-block;width:8px;height:8px;border-radius:100%;background:#51e9ae;margin-right:12px;box-shadow:0 0 12px #42ffc1}
+h1{font-size:clamp(72px,9vw,118px);letter-spacing:-.085em;margin:17px 0;line-height:1.05}
+h1 b{display:inline-block;transform:skew(-9deg);background:linear-gradient(135deg,#9deaff,#338aff 60%,#7260ff);background-clip:text;color:transparent;padding-right:.07em}
+p{color:var(--dim);line-height:1.6;margin:10px 0 24px}
+.hero p{max-width:45%;font-size:19px}
+h2{font-size:28px;letter-spacing:-1px;margin:0}
+section{margin-bottom:22px}
+section:after{content:'';height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+article,dialog{border-radius:24px;border:1px solid var(--line);background:var(--panel);padding:26px;min-width:0;color:inherit}
+article{transition:.3s}
+article:hover{transform:translateY(-4px);border-color:var(--accent)}
+.study{--accent:#609fff;--wash:#1753ad}
+.type{--accent:#b399ff;--wash:#663eb8}
+h3{font-size:25px;margin:0;letter-spacing:-1px}
+h3 b{color:var(--accent)}
+.preview{height:190px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,var(--wash),transparent 90%),#0a101b;border-radius:16px;color:white;margin-bottom:22px}
+.window{position:absolute;top:28px;left:9%;width:82%;border:1px solid #ffffff38;border-radius:14px;background:#101726;box-shadow:0 15px 35px #0008;padding:14px 18px;height:190px}
+.bar{font:10px monospace;color:#b0bdd4;text-align:center;border-bottom:1px solid #ffffff18;padding-bottom:12px;margin-bottom:16px}
+.bar:before{content:'';float:left;background:#ff7066;width:7px;height:7px;border-radius:50%;box-shadow:12px 0 #ffca59,24px 0 #56db8b}
+.tiles{display:flex;gap:8px;margin-top:12px}
+.tiles span{flex:1;border-radius:10px;padding:12px 6px;background:#204785;font-size:12px;text-align:center}
+.tiles span:nth-child(2){background:#423674}
+.tiles span:last-child{background:#195054}
+.tiles strong{display:block;font-size:22px;margin-bottom:6px}
+.words{font:18px monospace;text-align:center;margin:22px 0;color:#8993ae}
+.words em{color:#c1aaff;border-right:2px solid;font-style:normal}
+.keys{display:flex;gap:5px;justify-content:center}
+kbd{background:#242c41;border:1px solid #ffffff21;border-radius:6px;box-shadow:0 4px #090c17;padding:9px 0;text-align:center;width:10%}
+kbd:nth-child(4){background:#8760ef}
+article p{min-height:52px}
+footer{margin-top:48px;padding:26px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+dialog{width:min(440px,92vw);color:var(--ink)}
+dialog::backdrop{background:#030611bb;backdrop-filter:blur(8px)}
+label{display:block;margin:18px 0}
+input{accent-color:#468aff;padding:12px;font:inherit}
+input[type=text]{width:100%}
+output{display:block;color:var(--blue);margin:20px 0}
+@media(max-width:760px){
+header{height:70px}nav{gap:14px}nav a:first-child{display:none}
+.brand{font-size:19px;gap:6px}.brand svg{width:30px}
+.hero{padding:44px 0 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero p{max-width:390px;font-size:16px;margin-top:0}
+h1{font-size:17vw}
+canvas{position:relative;order:4;width:100%;height:225px;right:auto}
+.grid{grid-template-columns:1fr}article{padding:16px}.window{left:4%;width:92%;padding:13px 10px}
+.actions{gap:9px}.btn,button{padding:12px;font-size:13px;gap:7px}
+.words{font-size:14px}.tiles span{font-size:10px}
+footer{flex-wrap:wrap}.tag{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<header>
+<a class="brand" href="#"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="#1764d9"/><path d="M8 10H16L32 30H24Z" fill="white"/><path d="M8 30L16 20L20 25L16 30ZM20 15L24 10H32L24 20Z" fill="#95eaff"/></svg><span>sam<b>X</b>labs</span></a>
+<nav><a href="#products">Products</a><a href="https://samx-me.vercel.app/">Founder ↗</a><button id="theme" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></nav>
+</header>
+<main>
+<div class="hero">
+<canvas aria-hidden="true"></canvas>
+<small>Independent studio · India</small>
+<h1>sam<b>X</b>labs</h1>
+<p>I’m Shyam. I build tools to organise my coursework and practise typing. You can try them here.</p>
+<div class="actions"><a class="btn primary" href="#products">Explore products ↓</a><a class="btn" href="https://github.com/samx">GitHub ↗</a></div>
+</div>
+<section id="products"><h2>Products</h2><span class="tag">02 apps</span></section>
+<div class="grid">
+<article class="study">
+<div class="preview" aria-hidden="true"><div class="window"><div class="bar">samxstudy.vercel.app</div><strong>Study dashboard</strong><div class="tiles"><span><strong>∑</strong>Syllabus</span><span><strong>✎</strong>Notes</span><span><strong>◷</strong>Focus</span></div></div></div>
+<div class="row"><h3>sam<b>X</b>study</h3><span class="tag">Education</span></div>
+<p>Track your syllabus, revise from notes and find past papers before your next exam.</p>
+<div class="actions"><a class="btn primary" href="https://samxstudy.vercel.app/">Open app ↗</a><button data-demo="study">Try checklist</button></div>
+</article>
+<article class="type">
+<div class="preview" aria-hidden="true"><div class="window"><div class="bar">samxtype.vercel.app</div><div class="words"><em>learn to type</em> faster</div><div class="keys"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div></div></div></div>
+<div class="row"><h3>sam<b>X</b>type</h3><span class="tag">Typing</span></div>
+<p>Build muscle memory with guided lessons and measure your speed and accuracy.</p>
+<div class="actions"><a class="btn primary" href="https://samxtype.vercel.app/">Open app ↗</a><button data-demo="typing">Try typing</button></div>
+</article>
+</div>
+</main>
+<footer><span>© samXlabs · Built by Shyam</span><a href="https://samx-me.vercel.app/">Meet the founder ↗</a><a href="https://samx-me.vercel.app/#contact">Feedback ↗</a></footer>
+<dialog id="study" aria-label="Study checklist demo"><form method="dialog"><div class="row"><h2>Python revision</h2><button>Close</button></div>
+<label><input type="checkbox"> Review string slicing</label>
+<label><input type="checkbox"> Trace a loop by hand</label>
+<label><input type="checkbox"> Solve a past paper question</label>
+<output>0 / 3 complete</output></form></dialog>
+<dialog id="typing" aria-label="Typing demo"><div class="row"><h2>Quick drill</h2><button onclick="this.closest('dialog').close()">Close</button></div>
+<p id="phrase">learn to type faster</p><input autofocus type="text" aria-labelledby="phrase" autocomplete="off" autocapitalize="off" spellcheck="false">
+<output>Type the line above</output><button id="reset">Restart</button></dialog>
+<script>
+const root=document.documentElement;
+try{root.classList.toggle('light',localStorage.labsTheme==='light')}catch{}
+document.querySelector('#theme').onclick=()=>{
+ const light=root.classList.toggle('light');
+ try{localStorage.labsTheme=light?'light':'dark'}catch{}
+ draw(performance.now());
+};
+document.querySelectorAll('[data-demo]').forEach(button=>button.onclick=()=>document.getElementById(button.dataset.demo).showModal());
+const checklist=document.querySelector('#study');
+checklist.onchange=()=>checklist.querySelector('output').value=checklist.querySelectorAll(':checked').length+' / 3 complete';
+const field=document.querySelector('#typing input'),statusLine=document.querySelector('#typing output'),target=document.querySelector('#phrase').textContent;
+field.oninput=()=>{
+ const s=field.value;
+ statusLine.value=s===target?'Complete!':target.startsWith(s)?s.length+' / '+target.length+' characters':'Check character '+(1+[...s].findIndex((v,i)=>v!==target[i]));
+};
+document.querySelector('#reset').onclick=()=>{field.value='';field.oninput();field.focus()};
+
+// Project a twisting ribbon of dots around a tilted ring.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let visible=true,last=0;
+function draw(time){
+ const w=canvas.width,h=canvas.height,scale=Math.min(w/3.65,h/2.85);
+ ctx.setTransform(scale,0,0,scale,w/2,h/2);
+ ctx.clearRect(-w,-h,2*w,2*h);
+ const phase=motion.matches?0:time*.00036;
+ const light=root.classList.contains('light');
+ ctx.globalCompositeOperation=light?'source-over':'lighter';
+ for(let j=0;j<42;j++){
+  const v=j*Math.PI/21;
+  ctx.fillStyle=light?'#175fe6':j<13?'#54cdff':j<29?'#367dff':'#8162ff';
+  ctx.beginPath();
+  for(let i=0;i<220;i++){
+   const u=i*Math.PI/110,a=v+3*u+phase;
+   const r=1+.42*Math.cos(a)+.12*Math.sin(3*u+phase);
+   const x=r*Math.cos(u),z=.46*Math.sin(a)+.23*Math.cos(3*u+phase);
+   const y=.62*r*Math.sin(u)+.79*z;
+   const size=.008+.003*Math.sin(u)+.003*Math.cos(a);
+   ctx.rect(.9*x+.44*y,-.44*x+.9*y,size,size);
+  }
+  ctx.globalAlpha=.55+.28*Math.cos(v);
+  ctx.fill();
+ }
+}
+new ResizeObserver(()=>{
+ const d=Math.min(devicePixelRatio,2);
+ canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;draw(performance.now());
+}).observe(canvas);
+new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(canvas);
+function frame(t){
+ if(visible&&!motion.matches&&t-last>40){draw(t);last=t}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</html>
