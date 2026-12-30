@@ -100,10 +100,60 @@ section{margin-top:55px}
 #founder p{color:var(--sub);line-height:1.5}
 #founder .open{width:auto}
 @media(max-width:850px){#shelf{grid-template-columns:1fr}.item{padding:16px;gap:7px 10px}.item small{grid-column:1/-1}.item i{grid-row:1;width:34px;font-size:15px}.item strong{font-size:16px}.contact{font-size:12px}#filters button{font-size:13px;padding:8px 11px}#activity h2{font-size:21px}#activity .row a{font-size:13px}#mine{margin:0}}
+#lab{margin-top:36px;background:radial-gradient(circle at 10% 50%,#36326a,transparent 50%),#17182b;color:#f9f8ff;padding:clamp(17px,3vw,34px);border-radius:26px;box-shadow:4px 5px #080817}
+#pause{background:transparent;color:#a3ffdf;border:1px solid #a3ffdf;box-shadow:none;font:12px monospace;padding:9px}
+.instruments,#dashboard{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+details{background:#090c2266;border:1px solid #ffffff38;padding:18px;border-radius:18px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';float:right;color:#90ffdf}
+details[open] summary:after{content:'−'}
+summary small{font:12px monospace;letter-spacing:2px;color:#9dffe5}
+h3{font-size:24px;margin:6px 0}
+details p{line-height:1.55;color:#dddafa}
+.scope{display:grid;place-items:center;height:162px;position:relative;overflow:hidden;background:linear-gradient(#c9eaff12 1px,transparent 1px),linear-gradient(90deg,#c9eaff12 1px,transparent 1px),radial-gradient(ellipse,#635ffe40,transparent 70%);background-size:20px 20px,20px 20px,auto;border-radius:14px;margin-bottom:18px}
+.scope:after{content:'';position:absolute;width:100%;height:1px;background:#9fffd577;box-shadow:0 0 16px #6effdf;animation:scan 5s linear infinite}
+.orbit{width:26px;height:26px;background:#ffe276;border-radius:50%;box-shadow:0 0 28px #ffd744;display:grid;place-items:center;animation:spin 22s linear infinite}
+.orbit i{position:absolute;width:148px;height:55px;border-radius:50%;border:2px solid #b6b4ff}
+.orbit i:nth-child(2){transform:rotate(60deg)}.orbit i:last-child{transform:rotate(-60deg)}
+.orbit i:after{content:'';position:absolute;width:11px;height:11px;background:#70ffce;border-radius:50%;offset-path:ellipse(73px 26px at 72px 26px);animation:travel 3s linear infinite;box-shadow:0 0 14px #6bffe3}
+.orbit i:nth-child(2):after{animation-delay:-1s}.orbit i:last-child:after{animation-delay:-2s}
+.flask{position:relative;width:96px;height:120px;clip-path:polygon(31% 0,69% 0,69% 40%,100% 90%,96% 100%,4% 100%,0 90%,31% 40%);background:#beffef}
+.flask:before{content:'';position:absolute;inset:5px;clip-path:inherit;background:linear-gradient(#202342 52%,#8affd9 52%,#287bc4)}
+.flask i{position:absolute;left:45%;bottom:5%;width:9px;height:9px;border:2px solid white;border-radius:50%;animation:bubble 2.6s infinite}
+.flask i:nth-child(2){left:55%;animation-delay:-.8s}.flask i:last-child{left:36%;animation-delay:-1.6s}
+@keyframes travel{to{offset-distance:100%}}
+@keyframes bubble{to{transform:translateY(-95px) scale(.5);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scan{from{top:0}to{top:100%}}
+.still *,.still *:after{animation-play-state:paused!important}
+#dashboard{grid-template-columns:2fr 3fr;align-items:center}
+#counts{max-height:320px;overflow:auto;padding:4px}
+#counts button{display:grid;width:100%;grid-template-columns:1fr auto;gap:7px;text-align:left;overflow-wrap:anywhere;border:0;box-shadow:none;border-radius:12px;padding:12px}
+#counts button[aria-pressed=true]{background:#917aff28;outline:1px solid #9078ff}
+#counts i{grid-column:1/-1}
+#detail{min-width:0;background:#8276ff12;padding:20px;border-radius:18px;overflow-wrap:anywhere}
+#history{white-space:nowrap;font-size:13px}
+#chart{height:102px;display:flex;align-items:stretch;gap:4px}
+#chart button{background:none;border:0;padding:0;box-shadow:none;flex:1;align-items:end;min-width:0}
+#chart i{width:100%;border-radius:5px;background:linear-gradient(#aa98ff,#6047ea)}
+#chart button[aria-pressed=true] i{background:#00ad8a}
+#when{font-weight:600;font-size:14px}
+#window,#last{display:block;margin-top:12px;font-size:13px}
+#last{border-top:1px dashed var(--sub);padding-top:12px}
+footer{flex-direction:column;gap:18px}
+.contact a{width:46px;height:46px;display:grid;place-items:center;background:white;border-radius:15px;box-shadow:2px 3px #151623;border:1px solid black;transition:.2s}
+.contact svg{width:26px}
+.contact a:hover{transform:rotate(-9deg) translateY(-5px)}
+.portrait{display:flex;flex-direction:column;gap:14px;border-radius:24px;padding:12px 15px 18px;transform:rotate(-3deg)}
+.portrait img{width:135px;border-radius:17px}
+.item,.item strong,#dashboard>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.instruments,#dashboard{grid-template-columns:100%}#lab h2{font-size:21px}#filters{gap:8px}#update{font-size:12px;padding:8px}#detail{padding:14px}#chart{gap:2px}}
+#chart[hidden]{display:none}.lead a{white-space:nowrap}
 </style>
 <header>
 <a class="brand" href="#"><i class="mark">X</i><span>sam<b>X</b>labs</span></a>
-<nav><a href="https://github.com/samx">GitHub ↗</a><button class="person" data-demo="founder"><img src="https://samx-me.vercel.app/assets/sam.webp" alt="">Meet Shyam ↗</button><button id="theme" aria-label="Switch theme">◐</button></nav>
+<nav><a href="https://github.com/samx">GitHub ↗</a><button class="person" data-demo="founder"><img src="https://samx-me.vercel.app/assets/sam.webp" alt="">Meet Founder ↗</button><button id="theme" aria-label="Switch theme">◐</button></nav>
 </header>
 <main>
 <div class="lead">
@@ -126,19 +176,39 @@ section{margin-top:55px}
 <div class="actions"><button data-demo="typing">Try typing</button><a href="https://samxtype.vercel.app/">Open app ↗</a></div>
 <div class="preview deck"><div class="line"><span></span><i></i><input aria-label="Type learn to type faster" autocapitalize="off" autocomplete="off" spellcheck="false"></div></div></article>
 </div><section id="work">
-<div class="row"><h2>Project shelf</h2><small>07 projects</small></div>
-<div id="filters" aria-label="Filter projects"></div>
+<div class="row"><h2>Project shelf</h2><small id="num"></small></div>
+<div id="filters"></div>
 <div id="shelf"></div>
+<div id="lab">
+<div class="row"><h2>Research bench</h2><button id="pause">Ⅱ Pause</button></div>
+<div class="instruments">
+<details><summary><div class="scope"><div class="orbit"><i></i><i></i><i></i></div></div><small>01 / CONCEPT</small><h3>samXmind</h3>Recall prompts from notes</summary><p>Can a short question reveal what you forgot after a lecture? The idea is to compare a first attempt with a second one the next day.</p></details>
+<details><summary><div class="scope"><div class="flask"><i></i><i></i><i></i></div></div><small>02 / CONCEPT</small><h3>samXtools</h3>Everyday browser utilities</summary><p>Could a set of small offline tools handle routine tasks between classes? The first idea is a local word and reading-time counter.</p></details>
+</div></div>
 </section>
 <section id="activity">
-<div class="row"><h2>GitHub activity</h2><a href="https://github.com/samx">@samx ↗</a></div>
-<div class="numbers"><strong id="total">160+</strong> commits across five public projects <span id="mine"></span></div>
-<div id="counts"></div>
-<small id="sync" role="status">Checking GitHub…</small>
-</section>
-</main>
-<footer><div>© samXlabs · <button class="plain" data-demo="founder">Meet the founder ↗</button></div>
-<div class="contact"><strong>Contact us</strong><a href="mailto:technicalshyam68@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/technical-shyam-01a350444/">LinkedIn ↗</a><a href="https://www.instagram.com/its.samx295/">Instagram ↗</a></div></footer>
+<div class="row"><h2>GitHub activity</h2><button id="update" aria-label="Refresh GitHub activity">↻ Sync</button></div>
+<div class="numbers"><strong id="total"></strong><span id="subtitle"></span><span id="mine"></span></div>
+<div id="dashboard"><div id="counts"></div>
+<div id="detail">
+<div class="row"><strong id="repo"></strong><a id="history">History ↗</a></div>
+<p id="when"></p><div id="chart" aria-label="Recent commits by day"></div>
+<small id="window"></small>
+<a id="last"></a>
+</div></div>
+<small id="sync" role="status"></small>
+</section></main>
+<footer>
+<strong>Contact us</strong>
+<div class="contact">
+<a href="mailto:technicalshyam68@gmail.com" aria-label="Gmail" title="Email Shyam"><svg viewBox="0 0 24 24" fill="none" stroke-width="4"><path stroke="#4285f4" d="M3 21V6"/><path stroke="#34a853" d="M21 21V6"/><path stroke="#ea4335" d="M2 5l10 8 10-8"/><path stroke="#fbbc04" d="M21 10V5l-3 2"/><path stroke="#c5221f" d="M3 10V5l3 2"/></svg></a>
+<a href="https://www.linkedin.com/in/technical-shyam-01a350444/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0a66c2"/><circle cx="5.5" cy="5.5" r="2" fill="white"/><path fill="white" d="M4 9h3v11H4zm6 0h3v1.5C15 7 21 8 21 14v6h-3.5v-6q0-4-4 0v6H10Z"/></svg></a>
+<a href="https://www.instagram.com/its.samx295/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x2=".5" y2="1"><stop stop-color="#7638ef"/><stop offset=".58" stop-color="#ee2163"/><stop offset="1" stop-color="#ffad28"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#ig)"/><g stroke="white" stroke-width="1.8" fill="none"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/></g><circle fill="white" cx="17" cy="7" r="1.1"/></svg></a>
+<a href="https://github.com/samx" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="#181925"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.8 1.4 3.4 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6A4.7 4.7 0 0 1 5.7 8q-.6-1.5.1-3.2s1-.3 3.3 1.2q3-.8 6 0c2.3-1.5 3.3-1.2 3.3-1.2q.7 1.7.1 3.2a4.7 4.7 0 0 1 1.3 3.4c0 4.6-2.8 5.7-5.5 6 .5.4.8 1.2.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a>
+</div>
+<small>© samXlabs</small>
+<button class="portrait" data-demo="founder"><img src="https://samx-me.vercel.app/assets/sam.webp" alt="Shyam">Meet Founder ↗</button>
+</footer>
 <dialog id="founder" aria-labelledby="intro">
 <form method="dialog"><button aria-label="Close founder profile">✕</button></form>
 <img src="https://samx-me.vercel.app/assets/sam.webp" alt="Shyam">
@@ -202,78 +272,159 @@ render();
 const find=s=>document.querySelector(s);
 const hub='https://github.com/samx/';
 const projects=[
- ['samXstudy','Updating','∑','Study dashboard · Desktop layout and progress tracking','https://samxstudy.vercel.app/'],
+ ['samXstudy','Updating','∑','Study dashboard · Plan coursework and track progress','https://samxstudy.vercel.app/'],
  ['samXtype','Released','Aa','Touch typing · Guided lessons and speed tests','https://samxtype.vercel.app/'],
  ['samXnotes','Released','✎','Subject notes · Read inside samXstudy','https://samxstudy.vercel.app/notes/'],
  ['samX Papers','Released','▤','Previous exam papers · Practice and saved questions',hub+'samX-Papers'],
  ['samXgit','Released','>_','Local publisher · Review files and commit to GitHub',hub+'samXgit'],
  ['Shyam’s portfolio','Updating','S','My education, projects and research interests','https://samx-me.vercel.app/'],
- ['samXlabs','Updating','X','This site · Project shelf and GitHub activity','#activity'],
+ ['samXlabs','Updating','X','This site · Explore projects and commits','#activity'],
  ['samXmind','Exploring','✧','Idea · Turn revision notes into recall prompts'],
  ['samXtools','Exploring','{}','Idea · Small browser tools for everyday tasks']
 ];
 const colors={Released:'#92eccf',Updating:'#c8baff',Exploring:'#ffdf78'};
-function showShelf(filter){
+const snapshot=[{"name":"samXstudy","n":100,"lower":true,"dates":["2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-23","2026-12-23","2026-12-23","2026-12-23","2026-12-23","2026-12-23","2026-12-23","2026-12-22","2026-12-22","2026-12-22","2026-12-22","2026-12-22","2026-12-22","2026-12-22","2026-12-22","2026-12-21","2026-12-21","2026-12-17","2026-12-17","2026-12-17","2026-12-17","2026-12-17"],"msg":"Balance desktop dashboard cards and size the live samXmani signature by viewport","sha":"8ddc3dd6b66fd577a457e90083f5438f8d64b137"},{"name":"samX-Papers","n":46,"lower":false,"dates":["2026-12-15","2026-12-15","2026-12-15","2026-12-15","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-14","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12","2026-12-12"],"msg":"Integrate original editable PYQ Studio and preserve archived paper images","sha":"68fae7586eff59f171f92fdcb9c3b45ee8fb749f"},{"name":"samXgit","n":4,"lower":false,"dates":["2026-12-11","2026-12-11","2026-12-11","2026-12-11"],"msg":"Upgrade to samX Git Publisher v2 (replaces v1 files)","sha":"563d777f6311bf55c065ff57727a1e3a66877b2f"},{"name":"samX.me","n":8,"lower":false,"dates":["2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30","2026-12-30"],"msg":"Restore phone portrait motion with perspective, inset lighting and animated glass reflections","sha":"1813bec748c31527cd5b3a8709ba03533b6b6f8d"},{"name":"samxlabs","n":3,"lower":false,"dates":["2026-12-30","2026-12-30","2026-12-30"],"msg":"Add project shelf, founder profile, contact links and public GitHub commit dashboard","sha":"7c6e558a4b0f802e8d249e62de379bb467426369"}];
+const pause=find('#pause');
+function stopMotion(value){
+ find('#lab').classList.toggle('still',value);
+ pause.textContent=value?'▷ Play':'Ⅱ Pause';
+}
+stopMotion(matchMedia('(prefers-reduced-motion: reduce)').matches);
+pause.onclick=()=>stopMotion(!find('#lab').classList.contains('still'));
+const known=['samXstudy','samX-Papers','samXgit','samX.me','samxlabs','samXtype','samXnotes'];
+let selected='samXstudy',filter='All',rows=snapshot;
+function shelf(){
+ const list=projects.slice(0,7).concat(rows.filter(x=>!known.includes(x.name)).map(x=>[x.name,x.archived?'Released':'New repo','⌘',x.description||'GitHub repository',hub+x.name]));
+ find('#num').textContent=list.length+' projects';
+ find('#filters').replaceChildren();
+ for(const name of ['All','Released','Updating','New repo','Concepts']){
+  if(name==='New repo'&&!list.some(p=>p[1]===name))continue;
+  const btn=document.createElement('button');
+  btn.textContent=name;btn.setAttribute('aria-pressed',name===filter);
+  btn.onclick=()=>{filter=name;shelf();find('#filters button[aria-pressed=true]').focus({preventScroll:true})};
+  find('#filters').append(btn);
+ }
+ find('#lab').hidden=!['All','Concepts'].includes(filter);
  find('#shelf').replaceChildren();
- for(const [name,state,icon,desc,url] of projects){
+ for(const [title,state,icon,desc,url] of list){
   if(filter!=='All'&&filter!==state)continue;
-  const el=document.createElement(url?'a':'div');
-  if(url)el.href=url;
-  el.className='item';
-  el.innerHTML='<i aria-hidden="true" style="background:'+colors[state]+'">'+icon+'</i><strong>'+name+(url?' ↗':'')+'</strong><em style="background:'+colors[state]+'">'+state+'</em><small>'+desc+'</small>';
-  find('#shelf').append(el);
+  const a=document.createElement('a');
+  a.href=url;a.className='item';
+  for(const [tag,label] of [['i',icon],['strong',title+' ↗'],['em',state],['small',desc]]){
+   const node=document.createElement(tag);node.textContent=label;
+   if(tag==='i'||tag==='em')node.style.background=colors[state]||'#ffdf78';
+   a.append(node);
+  }
+  find('#shelf').append(a);
  }
- document.querySelectorAll('#filters button').forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===filter));
 }
-for(const name of ['All','Released','Updating','Exploring']){
- const btn=document.createElement('button');
- btn.textContent=name;
- btn.onclick=()=>showShelf(name);
- find('#filters').append(btn);
-}
-showShelf('All');
-const repos=['samXstudy','samX-Papers','samX.me','samXgit','samxlabs'];
-function displayCounts(values,personal,snapshot){
- const sum=a=>a.reduce((v,n)=>v+n,0);
- find('#counts').replaceChildren();
- find('#total').textContent=sum(values)+(snapshot?'+':'');
- find('#mine').textContent=personal?'By @samx · '+sum(personal):'';
- values.forEach((n,index)=>{
-  const link=document.createElement('a');
-  link.href=hub+repos[index]+'/commits/main/';
-  link.innerHTML=repos[index]+'<i><span style="width:'+Math.max(1,100*n/Math.max(...values,1))+'%;background:'+['#9482fc','#57c9ad','#ffba48','#ff8893','#628cff'][index]+'"></span></i><strong>'+n+(snapshot&&index===0?'+':'')+'</strong>';
-  find('#counts').append(link);
+function detail(r){
+ selected=r.name;
+ for(const btn of find('#counts').children)btn.setAttribute('aria-pressed',btn.dataset.repo===selected);
+ find('#repo').textContent=selected;
+ find('#history').href=hub+selected+'/commits';
+ const chart=find('#chart');chart.replaceChildren();
+ const dates=r.dates||[];
+ const end=Date.parse(dates[0])||Date.now();
+ const days=Array.from({length:14},(_,i)=>new Date(end-(13-i)*86400000).toISOString().slice(0,10));
+ const values=days.map(d=>dates.filter(t=>t===d).length);
+ chart.hidden=!dates.length;
+ find('#when').textContent=dates.length?'':'History unavailable';
+ days.forEach((day,i)=>{
+  const btn=document.createElement('button'),bar=document.createElement('i');
+  const label=day+' · '+values[i]+' commit'+(values[i]===1?'':'s');
+  btn.title=label;btn.setAttribute('aria-label',label);
+  bar.style.height=Math.max(4,values[i]*100/Math.max(...values,1))+'%';
+  btn.append(bar);chart.append(btn);
+  const select=()=>{find('#when').textContent=label;for(const el of chart.children)el.setAttribute('aria-pressed',el===btn)};
+  btn.onclick=btn.onfocus=btn.onmouseenter=select;
+  if(i===13&&dates.length)select();
  });
+ find('#window').textContent=dates.length?'14 days ending at latest commit · Sample of '+dates.length+' recent commits (UTC)':'';
+ find('#last').textContent=r.msg?'↗ '+r.msg:'View repository ↗';
+ find('#last').href=hub+r.name+(r.sha?'/commit/'+r.sha:'');
 }
-async function count(repo,own){
- const response=await fetch('https://api.github.com/repos/samx/'+repo+'/commits?per_page=1'+(own?'&author=samx':''),{signal:AbortSignal.timeout(8000)});
- if(!response.ok)throw Error('GitHub unavailable');
- const links=response.headers.get('link');
- if(links){
-  const last=links.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
-  if(!last)throw Error('Incomplete pagination');
-  return Number(last[1]);
- }
- return (await response.json()).length;
+function renderStats(){
+ shelf();
+ const total=rows.reduce((sum,r)=>sum+(r.n||0),0);
+ find('#total').textContent=total+(rows.some(r=>r.lower||r.n==null)?'+':'');
+ find('#subtitle').textContent='commits · '+rows.length+' public repos';
+ find('#mine').textContent=rows.every(r=>Number.isInteger(r.own))?'By @samx · '+rows.reduce((v,r)=>v+r.own,0):'';
+ const max=Math.max(...rows.map(r=>r.n||0),1);
+ find('#counts').replaceChildren();
+ rows.forEach((r,i)=>{
+  const btn=document.createElement('button');
+  btn.dataset.repo=r.name;btn.textContent=r.name;
+  const num=document.createElement('strong');num.textContent=r.n==null?'—':r.n+(r.lower?'+':'');
+  const track=document.createElement('i'),bar=document.createElement('span');
+  bar.style.width=(r.n||0)/max*100+'%';
+  bar.style.background=['#9380fe','#19bf99','#f8ae3c','#ff7795','#529aff'][i%5];
+  track.append(bar);btn.append(num,track);btn.onclick=()=>detail(r);find('#counts').append(btn);
+ });
+ detail(rows.find(r=>r.name===selected)||rows[0]);
 }
-async function refresh(){
- const key='labs-counts-1';
- let data;
- try{data=JSON.parse(localStorage.getItem(key))}catch{}
- if(data&&(!Array.isArray(data.values)||data.values.length!==5||!data.values.every(Number.isSafeInteger)|| (data.personal&&!Array.isArray(data.personal))))data=null;
- if(!data||Date.now()-data.time>3600000){
-  try{
-   const values=await Promise.all(repos.map(r=>count(r,false)));
-   const personal=await Promise.all(repos.map(r=>count(r,true))).catch(()=>null);
-   data={values,personal,time:Date.now()};
-   try{localStorage.setItem(key,JSON.stringify(data))}catch{}
-  }catch{}
- }
- if(data){
-  displayCounts(data.values,data.personal,false);
-  find('#sync').textContent='Public default branches · Checked '+new Date(data.time).toLocaleString();
- }else find('#sync').textContent='GitHub unavailable · 30 Dec 2026 snapshot. + indicates a minimum count.';
+const key='samx-public-v3';
+let checked=0,busy=false;
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved?.rows?.length&&saved.time>Date.now()-86400000){rows=saved.rows;checked=saved.time}
+}catch{}
+renderStats();
+const sync=find('#sync');
+function status(message){
+ sync.textContent=message+(checked?' · Last checked '+new Date(checked).toLocaleString():' · 30 Dec 2026 snapshot')+' · + means minimum';
 }
-displayCounts([100,46,8,4,3],null,true);
-refresh();
+status('Public GitHub');
+async function api(path){
+ const res=await fetch('https://api.github.com/'+path,{signal:AbortSignal.timeout(10000)});
+ if(!res.ok)throw Error('GitHub unavailable');
+ return {data:await res.json(),link:res.headers.get('link')||''};
+}
+async function count(path){
+ const {data,link}=await api(path);
+ const last=link.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
+ if(link&&!last)throw Error('Pagination unavailable');
+ return last?Number(last[1]):data.length;
+}
+async function update(force=false){
+ if(busy||(!force&&(document.hidden||Date.now()-checked<290000)))return;
+ busy=true;find('#update').disabled=true;status('Syncing…');
+ try{
+  const all=[];
+  for(let page=1;page<=10;page++){
+   const {data,link}=await api('users/samx/repos?type=owner&sort=pushed&per_page=100&page='+page);
+   all.push(...data.filter(r=>!r.private&&r.owner.login.toLowerCase()==='samx'&&r.pushed_at));
+   if(!link.includes('rel="next"'))break;
+  }
+  const next=[];
+  let tasks=0;
+  for(const repo of all){
+   const name=repo.name,prev=rows.find(x=>x.name===name);
+   let r={...prev,name,description:repo.description,archived:repo.archived};
+   if((prev?.pushed!==repo.pushed_at||prev?.branch!==repo.default_branch||prev?.own==null)&&tasks<8){
+    tasks++;
+    const path='repos/samx/'+name+'/commits?per_page=';
+    try{
+     const {data}=await api(path+30);
+     if(!data.length)continue;
+     r.dates=data.map(c=>c.commit.committer.date.slice(0,10)).sort().reverse();
+     r.msg=data[0].commit.message.split('\n')[0];r.sha=data[0].sha;
+     r.n=data.length<30?data.length:await count(path+1);
+     r.lower=false;r.own=await count(path+'1&author=samx');
+     r.pushed=repo.pushed_at;r.branch=repo.default_branch;
+    }catch{if(!prev&&!r.sha&&!repo.size)continue;r.own=null}
+   }
+   if(repo.size||r.sha)next.push(r);
+  }
+  if(!next.length)throw Error();
+  rows=next;checked=Date.now();
+  try{localStorage.setItem(key,JSON.stringify({rows,time:checked}))}catch{}
+  renderStats();status(rows.some(r=>r.own==null)?'Partial sync · some counts unavailable or cached':'Auto-sync every 5 min');
+ }catch{status('GitHub offline or rate limited')}
+ finally{busy=false;find('#update').disabled=false}
+}
+find('#update').onclick=()=>update(true);
+setInterval(()=>update(),300000);
+document.addEventListener('visibilitychange',()=>update());
+update();
 </script></html>
