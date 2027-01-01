@@ -150,6 +150,8 @@ footer{flex-direction:column;gap:18px}
 .item,.item strong,#dashboard>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.instruments,#dashboard{grid-template-columns:100%}#lab h2{font-size:21px}#filters{gap:8px}#update{font-size:12px;padding:8px}#detail{padding:14px}#chart{gap:2px}}
 #chart[hidden]{display:none}.lead a{white-space:nowrap}
+.item>img{grid-column:1/-1;width:100%;aspect-ratio:2.1;object-fit:cover;object-position:top;border-radius:12px;margin-top:12px;border:1px solid var(--edge)}
+#shelf{align-items:start}.item{min-width:0}
 </style>
 <header>
 <a class="brand" href="#"><i class="mark">X</i><span>sam<b>X</b>labs</span></a>
@@ -170,7 +172,7 @@ footer{flex-direction:column;gap:18px}
 <article><div class="row"><div class="title"><img src="https://samx-me.vercel.app/assets/study.webp" alt=""><h2>samXstudy</h2></div><a class="open" aria-label="Open samXstudy" href="https://samxstudy.vercel.app/">↗</a></div>
 <p>Pick a topic, check past papers and tick off what you’ve revised before exam day.</p>
 <div class="actions"><button data-demo="study">Try checklist</button><a href="https://samxstudy.vercel.app/">Open app ↗</a></div>
-<a class="preview" href="https://samxstudy.vercel.app/"><div class="bar">samxstudy.vercel.app</div><img src="https://samx-me.vercel.app/assets/samxstudy-dashboard.jpg" alt="samXstudy dashboard"></a></article>
+<a class="preview" href="https://samxstudy.vercel.app/"><div class="bar">samxstudy.vercel.app</div><img src="previews/study.webp" alt="samXstudy dashboard"></a></article>
 <article class="type"><div class="row"><div class="title"><img src="https://samx-me.vercel.app/assets/typeicon.svg" alt=""><h2>samXtype</h2></div><a class="open" aria-label="Open samXtype" href="https://samxtype.vercel.app/">↗</a></div>
 <p>Start with the home row and work up to full paragraphs. Tap the keyboard to try a line.</p>
 <div class="actions"><button data-demo="typing">Try typing</button><a href="https://samxtype.vercel.app/">Open app ↗</a></div>
@@ -275,8 +277,8 @@ const projects=[
  ['samXstudy','Updating','∑','Study dashboard · Plan coursework and track progress','https://samxstudy.vercel.app/'],
  ['samXtype','Released','Aa','Touch typing · Guided lessons and speed tests','https://samxtype.vercel.app/'],
  ['samXnotes','Released','✎','Subject notes · Read inside samXstudy','https://samxstudy.vercel.app/notes/'],
- ['samX Papers','Released','▤','Previous exam papers · Practice and saved questions',hub+'samX-Papers'],
- ['samXgit','Released','>_','Local publisher · Review files and commit to GitHub',hub+'samXgit'],
+ ['samX Papers','Released','▤','Previous exam papers · Practice and saved questions','https://samxstudy.vercel.app/#pyq'],
+ ['samXgit','Released','>_','Local publisher · Review files and commit to GitHub',hub+'samXgit#quick-start'],
  ['Shyam’s portfolio','Updating','S','My education, projects and research interests','https://samx-me.vercel.app/'],
  ['samXlabs','Updating','X','This site · Explore projects and commits','#activity'],
  ['samXmind','Exploring','✧','Idea · Turn revision notes into recall prompts'],
@@ -294,7 +296,7 @@ pause.onclick=()=>stopMotion(!find('#lab').classList.contains('still'));
 const known=['samXstudy','samX-Papers','samXgit','samX.me','samxlabs','samXtype','samXnotes'];
 let selected='samXstudy',filter='All',rows=snapshot;
 function shelf(){
- const list=projects.slice(0,7).concat(rows.filter(x=>!known.includes(x.name)).map(x=>[x.name,x.archived?'Released':'New repo','⌘',x.description||'GitHub repository',hub+x.name]));
+ const list=projects.slice(0,7).concat(rows.filter(x=>!known.includes(x.name)&&x.name!=='demo.app').map(x=>[x.name,x.archived?'Released':'New repo','⌘',x.description||'GitHub repository',hub+x.name]));
  find('#num').textContent=list.length+' projects';
  find('#filters').replaceChildren();
  for(const name of ['All','Released','Updating','New repo','Concepts']){
@@ -314,6 +316,12 @@ function shelf(){
    const node=document.createElement(tag);node.textContent=label;
    if(tag==='i'||tag==='em')node.style.background=colors[state]||'#ffdf78';
    a.append(node);
+  }
+  const shot=new Map([['samXstudy','study'],['samXtype','type'],['samXnotes','notes'],['samX Papers','papers'],['samXgit','git'],['Shyam’s portfolio','me']]).get(title);
+  if(shot){
+   const img=document.createElement('img');
+   img.src='previews/'+shot+'.webp';img.alt='';img.loading='lazy';
+   a.append(img);
   }
   find('#shelf').append(a);
  }
@@ -393,7 +401,7 @@ async function update(force=false){
   const all=[];
   for(let page=1;page<=10;page++){
    const {data,link}=await api('users/samx/repos?type=owner&sort=pushed&per_page=100&page='+page);
-   all.push(...data.filter(r=>!r.private&&r.owner.login.toLowerCase()==='samx'&&r.pushed_at));
+   all.push(...data.filter(r=>!r.private&&r.size>0&&r.owner.login.toLowerCase()==='samx'&&r.pushed_at));
    if(!link.includes('rel="next"'))break;
   }
   const next=[];
